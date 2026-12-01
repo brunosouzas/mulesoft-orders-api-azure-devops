@@ -1,10 +1,18 @@
-# mulesoft-orders-api
+# mulesoft-orders-api-azure-devops
 
-[![develop](https://dev.azure.com/brunosouzas/mulesoft-delivery-reference/_apis/build/status/mulesoft-orders-api?branchName=develop&label=develop)](https://github.com/brunosouzas/mulesoft-orders-api/commits/develop) [![main](https://dev.azure.com/brunosouzas/mulesoft-delivery-reference/_apis/build/status/mulesoft-orders-api?branchName=main&label=main)](https://github.com/brunosouzas/mulesoft-orders-api/releases)
+Sample code for the Azure DevOps delivery articles on [brunosouzas.com](https://brunosouzas.com): a small Mule 4 application delivered with **GitFlow**, the **maven-release-plugin** and the **Azure Pipelines** templates of [azure-devops-mulesoft-pipelines](https://github.com/brunosouzas/azure-devops-mulesoft-pipelines), to **CloudHub 2.0**.
 
-A small Mule 4 application used as the reference for a corporate-style delivery flow: **GitFlow**, versioning with the **maven-release-plugin**, and **Azure Pipelines** templates deploying to **CloudHub 2.0** with approvals.
+## Run it in your account
 
-The API itself is deliberately simple. The interesting parts are the branch rules, the release process and the pipeline.
+Follow the step by step ([English](https://brunosouzas.com/blog/mulesoft-pipeline-templates#step-by-step-run-it-in-your-account), [português](https://brunosouzas.com/pt/blog/mulesoft-pipeline-templates#passo-a-passo-rodar-na-sua-conta)). Fork with **Copy the `main` branch only** cleared, so `develop` comes along, then change:
+
+| File | What to change |
+|---|---|
+| `azure-pipelines.yml` | `endpoint`: the name of your GitHub service connection |
+| `pom.xml` | `groupId`: your Anypoint organization ID; `<scm>`: your fork |
+| `deployment/test.yaml`, `uat.yaml`, `prod.yaml` | `applicationName` and `target`; delete `healthUrl` until you know your application's URL |
+
+The application that delivers with GitHub Actions today is [mulesoft-orders-api](https://github.com/brunosouzas/mulesoft-orders-api).
 
 ## Endpoints
 
@@ -26,18 +34,6 @@ hotfix/x.y.z ──────────────PR───────�
 
 Branch rules are in [CONTRIBUTING.md](CONTRIBUTING.md). The pipeline is a thin [`azure-pipelines.yml`](azure-pipelines.yml) that extends the shared templates in [azure-devops-mulesoft-pipelines](https://github.com/brunosouzas/azure-devops-mulesoft-pipelines), pinned to a tag. The reasoning behind each choice is recorded as ADRs in that repository.
 
-The Azure DevOps project is private (Microsoft no longer allows new public projects in this organisation). Every run still reports back to GitHub as a check on commits and pull requests, and the badges above are public.
-
-## Environments
-
-| Environment | Health check |
-|---|---|
-| test | [/api/health](https://mulesoft-orders-api-test-47xgd0.5sc6y6-1.usa-e2.cloudhub.io/api/health) |
-| uat | [/api/health](https://mulesoft-orders-api-uat-oswi7c.5sc6y6-2.usa-e2.cloudhub.io/api/health) |
-| prod | [/api/health](https://mulesoft-orders-api-prod-aslzjy.5sc6y6-2.usa-e2.cloudhub.io/api/health) |
-
-These run on an Anypoint Platform trial and may be stopped when the trial ends.
-
 ## Configuration
 
 | File | Purpose |
@@ -54,10 +50,6 @@ mvn clean test
 ```
 
 MUnit needs the MuleSoft Enterprise repository (customer credentials in `~/.m2/settings.xml`). The public pipeline does not have them, so it builds with `-DskipMunitTests` and MUnit runs locally before each pull request — see [ADR 4](https://github.com/brunosouzas/azure-devops-mulesoft-pipelines/blob/main/docs/adr/0004-munit-not-in-public-ci.md).
-
-## Using it with your own Anypoint organization
-
-Change `groupId` in `pom.xml` to your organization ID, adjust `deployment/*.yaml` to your environments and target, and create the Azure DevOps items listed in the templates README.
 
 ## Licence
 

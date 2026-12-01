@@ -10,7 +10,7 @@
 
 	<name>mulesoft-orders-api</name>
 	<description>Reference Mule application for GitFlow, Maven release and Azure Pipelines on CloudHub 2.0.</description>
-	<url>https://github.com/brunosouzas/mulesoft-orders-api</url>
+	<url>https://github.com/brunosouzas/mulesoft-orders-api-azure-devops</url>
 
 	<licenses>
 		<license>
@@ -39,9 +39,9 @@
 	</properties>
 
 	<scm>
-		<connection>scm:git:https://github.com/brunosouzas/mulesoft-orders-api.git</connection>
-		<developerConnection>scm:git:https://github.com/brunosouzas/mulesoft-orders-api.git</developerConnection>
-		<url>https://github.com/brunosouzas/mulesoft-orders-api</url>
+		<connection>scm:git:https://github.com/brunosouzas/mulesoft-orders-api-azure-devops.git</connection>
+		<developerConnection>scm:git:https://github.com/brunosouzas/mulesoft-orders-api-azure-devops.git</developerConnection>
+		<url>https://github.com/brunosouzas/mulesoft-orders-api-azure-devops</url>
 		<tag>HEAD</tag>
 	</scm>
 
